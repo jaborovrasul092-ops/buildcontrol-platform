@@ -18,18 +18,23 @@ const Worker = require("./models/worker.model");
 
 const app = express();
 const port = Number(process.env.PORT) || 5000;
+let dbConnected = false;
+const memoryWorkers = [];
 
 app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, service: "BuildControl API" });
+  res.json({ ok: true, service: "BuildControl API", dbConnected });
 });
 
 // Compatibility endpoints matching simple client examples.
 app.get("/workers", async (_req, res, next) => {
   try {
+    if (!dbConnected) {
+      return res.json(memoryWorkers);
+    }
     const workers = await Worker.find();
     res.json(workers);
   } catch (error) {
@@ -39,6 +44,17 @@ app.get("/workers", async (_req, res, next) => {
 
 app.post("/workers", async (req, res, next) => {
   try {
+    if (!dbConnected) {
+      const worker = {
+        _id: String(Date.now()),
+        name: req.body?.name || "",
+        phone: req.body?.phone || "",
+        position: req.body?.position || "",
+        salary: Number(req.body?.salary || 0),
+      };
+      memoryWorkers.push(worker);
+      return res.status(201).json(worker);
+    }
     const worker = new Worker(req.body);
     await worker.save();
     res.status(201).json(worker);
@@ -48,6 +64,20 @@ app.post("/workers", async (req, res, next) => {
     }
     next(error);
   }
+});
+
+app.use((req, res, next) => {
+  if (dbConnected) {
+    return next();
+  }
+
+  if (req.path.startsWith("/api/") && req.path !== "/api/health") {
+    return res.status(503).json({
+      message: "Database is unavailable. Demo mode is active.",
+    });
+  }
+
+  next();
 });
 
 app.use("/api/workers", workersRoutes);
@@ -64,9 +94,13 @@ app.use((err, _req, res, _next) => {
 });
 
 async function bootstrap() {
-  await connectDb();
+  dbConnected = await connectDb();
   connectRedis();
-  await startTelegramBot();
+  if (dbConnected) {
+    await startTelegramBot();
+  } else {
+    console.warn("Telegram bot skipped in demo mode because database is unavailable.");
+  }
 
   app.listen(port, () => {
     console.log(`Server running on http://localhost:${port}`);
