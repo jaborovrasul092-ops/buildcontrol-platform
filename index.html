@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuildControl Dashboard | Системаи идоракунии сохтмон</title>
+    <meta name="description" content="Лавҳаи идоракунии сохтмон, коргарон, иншоот ва хароҷот" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="page-bg" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html" aria-label="BuildControl Home"><span class="brand-mark">BC</span><span class="brand-text">BuildControl</span></a>
+        <div class="menu-shell" id="mainMenu">
+          <nav class="main-nav">
+            <a href="index.html" data-nav="dashboard">Лавҳа</a>
+            <a href="objects.html" data-nav="objects">Иншоот</a>
+            <a href="workers.html" data-nav="workers">Коргарон</a>
+            <a href="materials.html" data-nav="materials">Мавод</a>
+            <a href="equipment.html" data-nav="equipment">Техника</a>
+            <a href="salary.html" data-nav="salary">Маош</a>
+            <a href="reports.html" data-nav="reports">Ҳисобот</a>
+            <a href="blog.html" data-nav="blog">Қайдҳо</a>
+            <a href="settings.html" data-nav="settings">Танзимот</a>
+          </nav>
+          <div class="header-actions">
+            <a class="btn btn-ghost" href="action.html?action=dashboard-export-pdf">Экспорт PDF</a>
+            <a class="btn btn-ghost" href="action.html?action=dashboard-add-worker">Иловаи коргар</a>
+            <a class="btn btn-solid" href="action.html?action=dashboard-add-project">Иловаи лоиҳа</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="container page-main">
+      <section class="hero-panel reveal">
+        <p class="eyebrow" data-i18n="dashboard.eyebrow">Маркази идоракунӣ</p>
+        <h1 data-i18n="dashboard.title">BuildControl Workspace</h1>
+        <p data-i18n="dashboard.lead">Платформаи идоракунии сохтмон бо модулҳои касбӣ барои иҷро, молия ва сифат.</p>
+      </section>
+
+      <section class="panel reveal delay-1 procore-hub" style="margin-top: 1rem">
+        <div class="panel-head">
+          <h2 data-i18n="dashboard.modulesTitle">МОДУЛХО</h2>
+        </div>
+        <p class="module-lead" data-i18n="dashboard.modulesLead">Ҳар модул workflow-и махсус дорад: ҳуҷҷатгузорӣ, тасдиқ, пайгирӣ ва ҳисобот.</p>
+        <div class="dashboard" id="procoreModuleGrid"></div>
+        <div id="content"></div>
+      </section>
+
+      <section class="kpi-grid reveal delay-1">
+        <article class="kpi-card"><h3>Коргарон</h3><p class="kpi-value">124</p><p class="kpi-meta">+7 дар ин ҳафта</p></article>
+        <article class="kpi-card"><h3>Иншоот</h3><p class="kpi-value">9</p><p class="kpi-meta">3 фаъол</p></article>
+        <article class="kpi-card"><h3>Хароҷот</h3><p class="kpi-value">2.84M TJS</p><p class="kpi-meta">+12.3% моҳона</p></article>
+        <article class="kpi-card"><h3>Маош</h3><p class="kpi-value">426K TJS</p><p class="kpi-meta">Пардохт: 11 март</p></article>
+        <article class="kpi-card"><h3>Боқимонда</h3><p class="kpi-value">78%</p><p class="kpi-meta">Мавод дар сатҳи хуб</p></article>
+      </section>
+
+      <section class="split-layout reveal delay-2">
+        <article class="panel">
+          <div class="panel-head"><h2>Вазифаҳои фаврӣ</h2><a class="btn btn-ghost" href="action.html?action=dashboard-all-tasks">Ҳама</a></div>
+          <ul class="check-list">
+            <li><span class="dot"></span> Пардохти маош ба бригадаи А</li>
+            <li><span class="dot"></span> Хариди 200 халта цемент</li>
+            <li><span class="dot"></span> Санҷиши техникии кран</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>Огоҳиҳо</h2><a class="btn btn-ghost" href="action.html?action=dashboard-telegram-bot">Bot</a></div>
+          <ul class="alert-list">
+            <li><strong>Мавод:</strong> Арматура 12мм кам шуд</li>
+            <li><strong>Хароҷот:</strong> Объекти Душанбе +8%</li>
+            <li><strong>Маош:</strong> 23 пардохт иҷро шуд</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <a class="contact-telegram-btn" href="https://t.me/buildcontrol_support_bot" target="_blank" rel="noopener noreferrer" aria-label="ТАМОС ба Telegram Bot"><span class="contact-label">ТАМОС</span><span class="contact-arrow">↗</span></a>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
